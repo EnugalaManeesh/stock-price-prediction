@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Stock Price Prediction</title></head>
+<body>
+    <h2>Simple Stock Price Prediction</h2>
+    <button onclick="predict()">Predict Next Price</button>
+    <p id="result"></p>
+
+<script>
+function predict(){
+    fetch('/predict', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({last_prices:[100,102,101,103,105]})
+    })
+    .then(r=>r.json())
+    .then(d=>document.getElementById('result').innerText = "Next Price: " + d.prediction);
+}
+</script>
+</body>
+</html>
